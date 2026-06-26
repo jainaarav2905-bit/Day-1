@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Universal Access Hub</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .hello {
+      text-align: center;
+      margin: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .name-input {
+      text-align: center;
+      margin: 10px;
+    }
+    .name-input input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .name-input button {
+      padding: 8px 15px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 6px;
+      background-color: #4facfe;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .name-input button:hover {
+      background-color: #00c6ff;
+    }
+    .search-bar {
+      text-align: center;
+      margin: 30px;
+    }
+    .search-bar input {
+      width: 60%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .search-bar button {
+      padding: 12px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: #4facfe;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .search-bar button:hover {
+      background-color: #00c6ff;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+    nav a {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin: 10px;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background-color: #4facfe;
+      color: white;
+    }
+    footer {
+      text-align: center;
+      background-color: #eee;
+      padding: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌐 Universal Access Hub</h1>
+    <p>Your gateway to the world’s major websites</p>
+  </header>
+
+  <!-- Hello + Visitor Counter + Name -->
+  <div class="hello" id="helloMessage">Hello!</div>
+  <div class="name-input">
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="setName()">Submit</button>
+  </div>
+  <div class="hello" id="visitorCount"></div>
+
+  <!-- Smart Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Type a website or search term">
+    <button onclick="goToWebsite()">Go</button>
+  </div>
+
+  <nav>
+    <!-- Quick Access Links -->
+    <a href="https://www.google.com" target="_blank">Google</a>
+    <a href="https://www.bing.com" target="_blank">Bing</a>
+    <a href="https://duckduckgo.com" target="_blank">DuckDuckGo</a>
+    <a href="https://www.yahoo.com" target="_blank">Yahoo</a>
+
+    <a href="https://www.youtube.com" target="_blank">YouTube</a>
+    <a href="https://www.facebook.com" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com" target="_blank">Instagram</a>
+    <a href="https://twitter.com" target="_blank">Twitter/X</a>
+
+    <a href="https://drive.google.com" target="_blank">Google Drive</a>
+    <a href="https://www.office.com" target="_blank">Microsoft Office</a>
+    <a href="https://www.dropbox.com" target="_blank">Dropbox</a>
+
+    <a href="https://www.reddit.com" target="_blank">Reddit</a>
+    <a href="https://www.quora.com" target="_blank">Quora</a>
+    <a href="https://www.pinterest.com" target="_blank">Pinterest</a>
+    <a href="https://www.tumblr.com" target="_blank">Tumblr</a>
+  </nav>
+
+  <footer>
+    © 2026 Universal Access Hub — Built with a human touch
+  </footer>
+
+  <script>
+    // Visitor counter using localStorage
+    let visits = localStorage.getItem("visitCount");
+    if (!visits) {
+      visits = 1;
+    } else {
+      visits = parseInt(visits) + 1;
+    }
+    localStorage.setItem("visitCount", visits);
+    document.getElementById("visitorCount").innerText = "👥 Visitors: " + visits;
+
+    // Name system
+    function setName() {
+      let name = document.getElementById("nameInput").value.trim();
+      if (name) {
+        document.getElementById("helloMessage").innerText = "Hello, " + name + "!";
+      } else {
+        alert("Please enter your name!");
+      }
+    }
+
+    // Smart search with fallback
+    function goToWebsite() {
+      let input = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!input) {
+        alert("Please type a website or search term!");
+        return;
+      }
+
+      const sites = {
+        "google": "https://www.google.com",
+        "bing": "https://www.bing.com",
+        "yahoo": "https://www.yahoo.com",
+        "duckduckgo": "https://duckduckgo.com",
+        "youtube": "https://www.youtube.com",
+        "facebook": "https://www.facebook.com",
+        "instagram": "https://www.instagram.com",
+        "twitter": "https://twitter.com",
+        "reddit": "https://www.reddit.com",
+        "quora": "https://www.quora.com",
+        "pinterest": "https://www.pinterest.com",
+        "tumblr": "https://www.tumblr.com",
+        "office": "https://www.office.com",
+        "drive": "https://drive.google.com",
+        "dropbox": "https://www.dropbox.com"
+      };
+
+      if (sites[input]) {
+        window.open(sites[input], "_blank");
+      } else if (input.includes(".")) {
+        if (!input.startsWith("http")) {
+          input = "https://" + input;
+        }
+        window.open(input, "_blank");
+      } else {
+        window.open("https://www.google.com/search?q=" + encodeURIComponent(input), "_blank");
+      }
+    }
+  </script>
+</body>
+</html>
